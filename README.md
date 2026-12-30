@@ -8,7 +8,9 @@ Run `python3 -m http.server 8080 --directory public` from the repository root. O
 
 ## Publishing
 
-The production branch is `main`. The publish directory is `public`. Only that directory belongs on the public site. The intended canonical address is https://abdelramanmagdy.me/.
+The production branch is `main`. The publish directory is `public`. Only that directory belongs on the public site. The canonical address is https://abdelramanmagdy.me/.
+
+Cloudflare Workers serves the static files. `npm run check` verifies the site without installing dependencies. Deploy from the project root with `npm run deploy` after authenticating with Cloudflare. The package name matches the Worker. For Workers Builds, connect this repository, select production branch `main`, leave the build command blank and set the deploy command to `npm run deploy`. Cloudflare manages both hostnames and the redirect from WWW to the canonical HTTPS address.
 
 ## Content
 

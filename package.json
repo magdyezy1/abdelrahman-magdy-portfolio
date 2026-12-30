@@ -1,0 +1,9 @@
+{
+  "name": "abdelrahman-magdy-portfolio",
+  "private": true,
+  "scripts": {
+    "preview": "python3 -m http.server --directory public 8080",
+    "check": "node --check public/site.js && node --test test/*.test.mjs",
+    "deploy": "npm run check && npx --yes cf deploy ./public"
+  }
+}

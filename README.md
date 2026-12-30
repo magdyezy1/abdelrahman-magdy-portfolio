@@ -1,0 +1,21 @@
+# Abdelrahman Magdy — Portfolio
+
+Static portfolio and public CV for Abdelrahman Magdy, Media Performance Manager. HTML, CSS and JavaScript with no build step, third-party tracking or runtime dependencies.
+
+## Local preview
+
+Run `python3 -m http.server 8080 --directory public` from the repository root. Open http://localhost:8080/.
+
+## Publishing
+
+The production branch is `main`. The publish directory is `public`. Only that directory belongs on the public site. The intended canonical address is https://abdelramanmagdy.me/.
+
+## Content
+
+- The page and case studies are in `public/index.html`. Keep the hero and the work examples in the same order.
+- `public/styles.css` controls the layout. `public/site.js` adds the project carousel, case studies, navigation, clipboard action and local time.
+- Replace `public/Abdelrahman-Magdy-CV.pdf` with a public copy when updating the CV. Omit private contact information.
+- The images are original AI-generated editorial illustrations for this portfolio, not client-supplied campaign assets. The case studies describe paid media work. Do not publish internal workbooks, client budgets, personal identifiers or account access details.
+- Font licenses are included alongside the self-hosted webfonts.
+
+Check narrow and wide layouts, keyboard navigation, reduced motion, links, downloads and case navigation before publishing changes.

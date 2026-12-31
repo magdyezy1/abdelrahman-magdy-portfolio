@@ -8,7 +8,7 @@ Run `python3 -m http.server 8080 --directory public` from the repository root. O
 
 ## Publishing
 
-The production branch is `main`. Only files from `public/` are copied into the publish directory, `dist/`. The canonical address is https://abdelramanmagdy.me/.
+The production branch is `main`. Only files from `public/` are copied into the publish directory, `dist/`. The canonical address is https://amagdy.me/.
 
 Cloudflare Workers serves the generated files in `dist/`. The **Production · main** trigger runs `npm run deploy` after a push to `main`. The deployment command first runs `npm run check` to catch broken internal links, missing images, JS syntax errors and missing CV downloads. No preview branches deploy to this domain. The Worker name matches the package name. Both hostnames are managed in Cloudflare with a canonical HTTPS redirect that preserves query parameters.
 
@@ -16,16 +16,16 @@ The precheck script rebuilds the ignored `dist/` folder and fingerprints CSS and
 
 ## Direct links
 
-- [Brands and clients](https://abdelramanmagdy.me/#brands)
-- [ROSHN](https://abdelramanmagdy.me/#roshn-detail)
-- [Vision Bank](https://abdelramanmagdy.me/#vision-bank-detail)
+- [Brands and clients](https://amagdy.me/#brands)
+- [ROSHN](https://amagdy.me/#roshn-detail)
+- [Vision Bank](https://amagdy.me/#vision-bank-detail)
 
-- [MCN / IPG](https://abdelramanmagdy.me/#mcn-detail)
-- [dentsu](https://abdelramanmagdy.me/#dentsu-detail)
-- [Riyadh Air](https://abdelramanmagdy.me/#riyadh-air-detail)
-- [Al Othaim Holding](https://abdelramanmagdy.me/#al-othaim-detail)
-- [Alinma Bank](https://abdelramanmagdy.me/#alinma-detail)
-- [AROYA Cruises](https://abdelramanmagdy.me/#aroya-detail)
+- [MCN / IPG](https://amagdy.me/#mcn-detail)
+- [dentsu](https://amagdy.me/#dentsu-detail)
+- [Riyadh Air](https://amagdy.me/#riyadh-air-detail)
+- [Al Othaim Holding](https://amagdy.me/#al-othaim-detail)
+- [Alinma Bank](https://amagdy.me/#alinma-detail)
+- [AROYA Cruises](https://amagdy.me/#aroya-detail)
 
 ## Content
 

@@ -63,3 +63,12 @@ test('script and style URLs reflect their deployed content', () => {
     }
   }
 });
+
+test('portfolio discovery and social links use the production domain', () => {
+  const root = 'https://amagdy.me/';
+  assert.ok(source.includes('rel="canonical" href="' + root + '"'));
+  assert.ok(source.includes('property="og:url" content="' + root + '"'));
+  assert.ok(source.includes('property="og:image" content="' + root + 'assets/share.jpg"'));
+  assert.ok(readFileSync(file('robots.txt'), 'utf8').includes(root + 'sitemap.xml'));
+  assert.ok(readFileSync(file('sitemap.xml'), 'utf8').includes('<loc>' + root + '</loc>'));
+});

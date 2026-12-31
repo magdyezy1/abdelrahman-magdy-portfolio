@@ -18,3 +18,10 @@ for (const page of ['index.html', '404.html']) {
   const revised = html.replace(/(styles\.css|site\.js)(?=")/g, name => versions.get(name));
   writeFileSync(asset(page), revised);
 }
+
+// Only content-addressed assets can safely stay in browser caches for a year.
+const headers = asset('_headers');
+const immutable = Array.from(versions.values(), name =>
+  '/' + name + '\n  Cache-Control: public, max-age=31536000, immutable\n'
+);
+writeFileSync(headers, readFileSync(headers, 'utf8').trimEnd() + '\n' + immutable.join(''));

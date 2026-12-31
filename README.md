@@ -1,6 +1,6 @@
 # Abdelrahman Magdy — Portfolio
 
-Static portfolio and public CV for Abdelrahman Magdy, Media Performance Manager. HTML, CSS and JavaScript with no build step, third-party tracking or runtime dependencies.
+Static portfolio and public CV for Abdelrahman Magdy, Media Performance Manager. HTML, CSS and JavaScript with no front-end framework or runtime dependencies.
 
 ## Local preview
 
@@ -12,7 +12,13 @@ The production branch is `main`. The publish directory is `public`. Only that di
 
 Cloudflare Workers serves the site from `public/`. The **Production · main** trigger runs `npm run deploy` after a push to `main`. The deployment command first runs `npm run check` to catch broken internal links, missing images, JS syntax errors and missing CV downloads. No preview branches deploy to this domain. The Worker name matches the package name. Both hostnames are managed in Cloudflare with a canonical HTTPS redirect that preserves query parameters.
 
+The check script automatically adds a content version to the CSS and JavaScript URLs so returning browsers fetch changed files.
+
 ## Direct links
+
+- [Brands and clients](https://abdelramanmagdy.me/#brands)
+- [ROSHN](https://abdelramanmagdy.me/#roshn-detail)
+- [Vision Bank](https://abdelramanmagdy.me/#vision-bank-detail)
 
 - [MCN / IPG](https://abdelramanmagdy.me/#mcn-detail)
 - [dentsu](https://abdelramanmagdy.me/#dentsu-detail)

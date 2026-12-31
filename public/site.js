@@ -105,8 +105,9 @@
     one(".case-scroll").scrollTop = 0;
     one(".close").focus({preventScroll:true});
   }
-  projects.forEach((project, index) => {
-    const opener = project.querySelector("a");
+  all(".project, .sectors a").forEach(opener => {
+    const index = projects.findIndex(project => project.querySelector("a").hash === opener.hash);
+    if (index < 0 || typeof dialog.showModal !== "function") return;
     opener.setAttribute("aria-haspopup", "dialog");
     opener.addEventListener("click", event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

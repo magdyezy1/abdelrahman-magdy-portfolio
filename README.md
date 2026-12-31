@@ -14,6 +14,8 @@ Cloudflare Workers serves the site from `public/`. The **Production · main** tr
 
 ## Direct links
 
+- [MCN / IPG](https://abdelramanmagdy.me/#mcn-detail)
+- [dentsu](https://abdelramanmagdy.me/#dentsu-detail)
 - [Riyadh Air](https://abdelramanmagdy.me/#riyadh-air-detail)
 - [Al Othaim Holding](https://abdelramanmagdy.me/#al-othaim-detail)
 - [Alinma Bank](https://abdelramanmagdy.me/#alinma-detail)
@@ -21,7 +23,7 @@ Cloudflare Workers serves the site from `public/`. The **Production · main** tr
 
 ## Content
 
-- The page and case studies are in `public/index.html`. Keep the hero and the work examples in the same order.
+- The page and case studies are in `public/index.html`. Use the article ID as the hero slide’s data-case attribute. The grid is ordered independently.
 - `public/styles.css` controls the layout. `public/site.js` adds the project carousel, case studies, navigation, clipboard action and local time.
 - Replace `public/Abdelrahman-Magdy-CV.pdf` with a public copy when updating the CV. Omit private contact information.
 - The images are original AI-generated editorial illustrations for this portfolio, not client-supplied campaign assets. The case studies describe paid media work. Do not publish internal workbooks, client budgets, personal identifiers or account access details.

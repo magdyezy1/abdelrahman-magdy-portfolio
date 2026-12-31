@@ -4,6 +4,7 @@
   const all = selector => Array.from(document.querySelectorAll(selector));
   const projects = all(".projects article");
   const slides = all(".backdrop img");
+  const featuredCases = slides.map(slide => projects.indexOf(document.getElementById(slide.dataset.case)));
   const menu = one(".menu");
   const navigation = one("#nav");
   const dialog = one("dialog");
@@ -43,13 +44,13 @@
 
   // Manual slides keep the cover still while visitors read.
   let featured = 0;
-  const wrap = i => (i + projects.length) % projects.length;
+  const wrap = (i, count = projects.length) => (i + count) % count;
   function selectProject(i) {
-    featured = wrap(i);
+    featured = wrap(i, slides.length);
     slides.forEach((slide, index) => slide.classList.toggle("current", index === featured));
     one("#number").textContent = String(featured + 1).padStart(2, "0");
     one(".track span").style.transform = "translateX(" + featured * 100 + "%)";
-    feature.querySelector("span").textContent = projects[featured].querySelector("h3").textContent;
+    feature.querySelector("span").textContent = projects[featuredCases[featured]].querySelector("h3").textContent;
   }
   one("#prev").addEventListener("click", () => selectProject(featured - 1));
   one("#next").addEventListener("click", () => selectProject(featured + 1));
@@ -99,6 +100,8 @@
     one(".case-content").replaceChildren(story);
     one(".next-case").firstChild.textContent = "Next · " + projects[wrap(active+1)].querySelector("h3").textContent + " ";
     if (!dialog.open) dialog.showModal();
+    clearTimeout(copyTimer);
+    one(".share-case span").textContent = "Copy link";
     one(".case-scroll").scrollTop = 0;
     one(".close").focus({preventScroll:true});
   }
@@ -111,7 +114,7 @@
       showCase(index);
     });
   });
-  feature.addEventListener("click", () => showCase(featured));
+  feature.addEventListener("click", () => showCase(featuredCases[featured]));
   one(".next-case").addEventListener("click", () => showCase(active + 1));
   one(".close").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", event => {
@@ -138,6 +141,20 @@
     }
   });
   window.addEventListener("hashchange", readURL);
+
+  let copyTimer;
+  one(".share-case").addEventListener("click", async () => {
+    const label = one(".share-case span");
+    const url = location.href;
+    try {
+      await navigator.clipboard.writeText(url);
+      if (location.href === url) label.textContent = "Link copied";
+    } catch {
+      window.prompt("Copy this case study link", url);
+    }
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => { label.textContent = "Copy link"; }, 2600);
+  });
 
   let noticeTimer;
   one("#copy-email").addEventListener("click", async () => {

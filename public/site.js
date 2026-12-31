@@ -89,13 +89,13 @@
     one(".case-cover").src = project.querySelector("img").src;
     one(".case-inner .small").textContent = project.querySelector(".small").textContent;
     one("#case-title").textContent = project.querySelector("h3").textContent;
-    document.title = one("#case-title").textContent + " — Abdelrahman Magdy";
     const story = project.querySelector(".story").cloneNode(true);
     if (!fromHistory) {
       const hash = "#" + story.id;
       if (dialog.open) history.replaceState(history.state, "", hash);
       else history.pushState({ fromPortfolio: true }, "", hash);
     }
+    document.title = one("#case-title").textContent + " — Abdelrahman Magdy";
     story.removeAttribute("id");
     one(".case-content").replaceChildren(story);
     one(".next-case").firstChild.textContent = "Next · " + projects[wrap(active+1)].querySelector("h3").textContent + " ";

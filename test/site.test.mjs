@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 
-const file = path => new URL('../public/' + path, import.meta.url);
+const file = path => new URL('../dist/' + path, import.meta.url);
 const source = readFileSync(file('index.html'), 'utf8');
 const ids = Array.from(source.matchAll(/\bid="([^"]+)"/g), match => match[1]);
 
@@ -11,7 +11,7 @@ test('internal links, icons, style sheets and media resolve', () => {
   assert.equal(new Set(ids).size, ids.length);
   for (const [, target] of source.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (target.startsWith('#')) assert.ok(ids.includes(target.slice(1)), target);
-    else if (!target.includes(':')) assert.ok(existsSync(file(target.split('?')[0].replace(/^\//, ''))), target);
+    else if (!target.includes(':')) assert.ok(existsSync(file(target.replace(/^\//, ''))), target);
   }
   for (const [,path] of readFileSync(file('styles.css'), 'utf8').matchAll(/url\("(.+?)"\)/g)) {
     assert.ok(existsSync(file(path)), path);
@@ -57,7 +57,9 @@ test('script and style URLs reflect their deployed content', () => {
     const html = readFileSync(file(page), 'utf8');
     for (const name of page === 'index.html' ? ['styles.css','site.js'] : ['styles.css']) {
       const version = createHash('sha256').update(readFileSync(file(name))).digest('hex').slice(0,12);
-      assert.ok(html.includes(name + '?v=' + version), page + ' ' + name);
+      const deployed = name.replace('.', '.' + version + '.');
+      assert.ok(html.includes(deployed), page + ' ' + name);
+      assert.deepEqual(readFileSync(file(deployed)), readFileSync(file(name)));
     }
   }
 });

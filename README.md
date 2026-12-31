@@ -8,11 +8,11 @@ Run `python3 -m http.server 8080 --directory public` from the repository root. O
 
 ## Publishing
 
-The production branch is `main`. The publish directory is `public`. Only that directory belongs on the public site. The canonical address is https://abdelramanmagdy.me/.
+The production branch is `main`. Only files from `public/` are copied into the publish directory, `dist/`. The canonical address is https://abdelramanmagdy.me/.
 
-Cloudflare Workers serves the site from `public/`. The **Production · main** trigger runs `npm run deploy` after a push to `main`. The deployment command first runs `npm run check` to catch broken internal links, missing images, JS syntax errors and missing CV downloads. No preview branches deploy to this domain. The Worker name matches the package name. Both hostnames are managed in Cloudflare with a canonical HTTPS redirect that preserves query parameters.
+Cloudflare Workers serves the generated files in `dist/`. The **Production · main** trigger runs `npm run deploy` after a push to `main`. The deployment command first runs `npm run check` to catch broken internal links, missing images, JS syntax errors and missing CV downloads. No preview branches deploy to this domain. The Worker name matches the package name. Both hostnames are managed in Cloudflare with a canonical HTTPS redirect that preserves query parameters.
 
-The check script automatically adds a content version to the CSS and JavaScript URLs so returning browsers fetch changed files.
+The precheck script rebuilds the ignored `dist/` folder and fingerprints CSS and JavaScript filenames for returning visitors. The tests check the same files that deploy. Edit source files in `public/`.
 
 ## Direct links
 
